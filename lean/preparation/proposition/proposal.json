@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $k$",
+      "id": "fixed-index",
+      "lean_fragment": "∀ k : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are there infinitely many primes $p$ such that",
+      "id": "infinite-primes",
+      "lean_fragment": "Set.Infinite {p : ℕ |\n    let product := Finset.prod (Finset.Icc 0 k) (fun i => p ^ 2 + i)\n    Nat.Prime p ∧ p ∣ product ∧\n      (∀ q : ℕ, Nat.Prime q → q ∣ product → q ≤ p)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\prod_{i=0}^{k}(p^2+i)\n$$",
+      "id": "inclusive-product",
+      "lean_fragment": "let product := Finset.prod (Finset.Icc 0 k) (fun i => p ^ 2 + i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The product has $k+1$ consecutive positive integer factors and includes $p^2$. The prime may depend on $k$.",
+      "id": "length-and-dependence",
+      "lean_fragment": "∀ k : ℕ,\n  Set.Infinite {p : ℕ |\n    let product := Finset.prod (Finset.Icc 0 k) (fun i => p ^ 2 + i)\n    Nat.Prime p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the largest prime factor of\n$$\n\\prod_{i=0}^{k}(p^2+i)\n$$\nis $p$?",
+      "id": "largest-prime-factor",
+      "lean_fragment": "Nat.Prime p ∧ p ∣ product ∧\n      (∀ q : ℕ, Nat.Prime q → q ∣ product → q ≤ p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a7a75cfb9f1c2d6768c8fee52db60671aedd4926",
+  "reading": {
+    "en": {
+      "contribution": "A proof would establish infinitely many qualifying primes for each fixed block length. A disproof would establish that only finitely many primes qualify at some fixed length.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the question. The Formal Conjectures authors supplied a Lean statement. Rafik Zeraoulia specialized a theorem of Cécile Dartyge, Greg Martin, and Gérald Tenenbaum to obtain a weaker smoothness bound for a positive proportion of primes and reported a finite search at the exact threshold.",
+      "motivation": "Prime squares guarantee that the starting prime divides the product. The question asks how often every later member of a block also has all its prime factors at most that starting prime, even when the prescribed length is large.",
+      "statement": "For every nonnegative integer $k$, are there infinitely many primes $p$ such that the largest prime factor of\n$$\n\\prod_{i=0}^{k}(p^2+i)\n$$\nis $p$?",
+      "title": "Can every fixed-length product starting at a prime square have that prime as its largest prime factor infinitely often?"
+    },
+    "zh": {
+      "contribution": "证明需对每个固定的块长给出无穷多个合格素数。否证需找出一个固定块长，证明该长度下至多有有限多个合格素数。",
+      "credit": "Paul Erdős 和 Ronald L. Graham 提出原问。Formal Conjectures 作者给出了 Lean 陈述。Rafik Zeraoulia 应用 Cécile Dartyge、Greg Martin 和 Gérald Tenenbaum 的定理，为正比例的素数得到较宽的光滑性上界，并报告了按原阈值进行的有限搜索。",
+      "motivation": "从素数平方起步，保证起始素数整除连乘积。问题在于，无论事先指定的长度有多大，能否无穷多次做到后续各项的素因子也都不超过这个起始素数。",
+      "statement": "对每个非负整数 $k$，是否存在无穷多个素数 $p$，使得\n$$\n\\prod_{i=0}^{k}(p^2+i)\n$$\n的最大素因子恰好为 $p$？",
+      "title": "从素数平方起的任意固定长度连乘积，能否无穷多次以该素数为最大素因子？"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-195254-AAB8-PrimeSquareConsecutiveProductLargestPrimeFactor",
+  "review_scope": {
+    "boundary_cases": "k 为零时只有 p²，一个素数 p 的平方以 p 为唯一素因子，故欧几里得的素数无穷性解决该边界。p 为 2 且 k 至少为 1 时，项 5 使该候选失效。零与一均由素性排除。",
+    "correspondence": {
+      "conclusion": "对每个固定 k，合格集合无限。真值方向固定为这一闭合 Prop。否定等价于存在一个固定 k 和一个上界 B，使每个大于 B 的素数 p 对应的乘积都至少有一个大于 p 的素因子。",
+      "correspondence": "若最大素因子等于 p，p 必为素因子，且其余素因子均不超过 p。反过来，p 是素因子且支配全部素因子，故它就是最大者。p² 在乘积内，使素数 p 的整除条件自动成立。有限乘积的素因子必整除某个因子，因而原问也等价于同一 p 同时约束所有正偏移项的素因子。",
+      "definitions": "Finset.Icc 0 k 在自然数上包含两个端点。Finset.prod 乘遍从 p² 到 p²+k 的全部 k+1 项。最大素因子由素性、整除以及对每一个素因子的非严格上界共同刻画。",
+      "hypotheses": "k 是任意非负整数。候选 p 须为素数，故 p 至少为 2，乘积非空且大于 1。每个 k 自行确定合格素数集合。",
+      "reviewer": "site-review-4jjygZnI-vvg_tvb7bsWHMDCANMEzWMkHdFSsTTvrqM",
+      "scope": "审核覆盖 E383 完整原问的证明与否证。原书相邻的一般区间长度问题和 E382 各有独立提问。指定长度的个案、较宽的光滑性上界和有限搜索只能说明各自的范围。",
+      "source_statement": "Erdős 与 Graham 1980 年原书第 8 节印刷页 73（PDF 页 69）末段独立提问为 “Is it true that for every k there are infinitely many values of p such that”，随后显示 P(∏_{i=0}^k (p²+i)) = p。E383 固定快照明确写为 primes p。原书第 8 节已定义 P(n) 为 n 的最大素因子。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69 · https://www.erdosproblems.com/383"
+    },
+    "dependencies": "冻结文件只导入 Mathlib，并定义无自由参数的 wishpool_target_prop。源文本使用自然数、素性、整除、有序区间、有限积和集合无限性。固定 Formal Conjectures 声明和其最大素因子定义提供交叉对照。",
+    "domains": "外层参数 k、起始素数 p、偏移 i 和比较用的素数 q 均取自然数。其中 i 位于包含端点的索引区间，p 和 q 受各自的素性约束。Set.Infinite 等价于相应的自然数集合无界。",
+    "nonvacuity": "k 为零时每个素数都合格。k 为一时，p 为 7 给出两项 49 与 50 并合格，p 为 2 给出两项 4 与 5 并失效。每个候选的乘积含所声称的素因子，最大性断言具有实际比较对象。",
+    "preparer": "site-publication-a7a75cfb9f1c2d6768c8fee52db60671aedd4926",
+    "reviewer": "site-review-4jjygZnI-vvg_tvb7bsWHMDCANMEzWMkHdFSsTTvrqM",
+    "source_sha256": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267",
+    "target_digest": "c3b6967334ab7e3022fd70c52ab117f43dfe03b17d0646d8e68b64187aa1ae70"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 8, Diophantine Problems, printed page 73, the question and displayed equation at the end of the paragraph beginning “If” on the length of intervals whose greatest prime factor occurs with exponent at least two. PDF page 69.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. The Formal Conjectures authors supplied a Lean statement. Rafik Zeraoulia gave a weaker bound for a positive proportion of primes by applying work of Cécile Dartyge, Greg Martin, and Gérald Tenenbaum, and reported finite computational evidence.",
+    "revision": "a7a75cfb9f1c2d6768c8fee52db60671aedd4926",
+    "sha256": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267"
+  },
+  "source_digest": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267",
+  "sources": {
+    "README.md": {
+      "sha256": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ k : ℕ,\n  Set.Infinite {p : ℕ |\n    let product := Finset.prod (Finset.Icc 0 k) (fun i => p ^ 2 + i)\n    Nat.Prime p ∧ p ∣ product ∧\n      (∀ q : ℕ, Nat.Prime q → q ∣ product → q ≤ p)}\n)\n",
+    "state": "preparing",
+    "target_digest": "c3b6967334ab7e3022fd70c52ab117f43dfe03b17d0646d8e68b64187aa1ae70"
+  },
+  "target_id": "proposition"
+}

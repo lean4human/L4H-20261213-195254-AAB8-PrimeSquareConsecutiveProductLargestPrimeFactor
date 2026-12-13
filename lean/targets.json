@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "c3b6967334ab7e3022fd70c52ab117f43dfe03b17d0646d8e68b64187aa1ae70",
-      "source": {
-        "revision": "a7a75cfb9f1c2d6768c8fee52db60671aedd4926",
-        "path": "README.md",
-        "sha256": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 8, Diophantine Problems, printed page 73, the question and displayed equation at the end of the paragraph beginning “If” on the length of intervals whose greatest prime factor occurs with exponent at least two. PDF page 69.",
-        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. The Formal Conjectures authors supplied a Lean statement. Rafik Zeraoulia gave a weaker bound for a positive proportion of primes by applying work of Cécile Dartyge, Greg Martin, and Gérald Tenenbaum, and reported finite computational evidence."
-      },
       "reading": {
         "en": {
           "statement": "For every nonnegative integer $k$, are there infinitely many primes $p$ such that the largest prime factor of\n$$\n\\prod_{i=0}^{k}(p^2+i)\n$$\nis $p$?",
@@ -36,7 +23,44 @@
           "title": "从素数平方起的任意固定长度连乘积，能否无穷多次以该素数为最大素因子？",
           "value": "形式化验证可判定每个固定长度下，是否有无穷多个素数，使从其平方开始的连续整数块中的所有素因子都不超过该素数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k 为零时只有 p²，一个素数 p 的平方以 p 为唯一素因子，故欧几里得的素数无穷性解决该边界。p 为 2 且 k 至少为 1 时，项 5 使该候选失效。零与一均由素性排除。",
+        "correspondence": {
+          "conclusion": "对每个固定 k，合格集合无限。真值方向固定为这一闭合 Prop。否定等价于存在一个固定 k 和一个上界 B，使每个大于 B 的素数 p 对应的乘积都至少有一个大于 p 的素因子。",
+          "correspondence": "若最大素因子等于 p，p 必为素因子，且其余素因子均不超过 p。反过来，p 是素因子且支配全部素因子，故它就是最大者。p² 在乘积内，使素数 p 的整除条件自动成立。有限乘积的素因子必整除某个因子，因而原问也等价于同一 p 同时约束所有正偏移项的素因子。",
+          "definitions": "Finset.Icc 0 k 在自然数上包含两个端点。Finset.prod 乘遍从 p² 到 p²+k 的全部 k+1 项。最大素因子由素性、整除以及对每一个素因子的非严格上界共同刻画。",
+          "hypotheses": "k 是任意非负整数。候选 p 须为素数，故 p 至少为 2，乘积非空且大于 1。每个 k 自行确定合格素数集合。",
+          "reviewer": "site-review-4jjygZnI-vvg_tvb7bsWHMDCANMEzWMkHdFSsTTvrqM",
+          "scope": "审核覆盖 E383 完整原问的证明与否证。原书相邻的一般区间长度问题和 E382 各有独立提问。指定长度的个案、较宽的光滑性上界和有限搜索只能说明各自的范围。",
+          "source_statement": "Erdős 与 Graham 1980 年原书第 8 节印刷页 73（PDF 页 69）末段独立提问为 “Is it true that for every k there are infinitely many values of p such that”，随后显示 P(∏_{i=0}^k (p²+i)) = p。E383 固定快照明确写为 primes p。原书第 8 节已定义 P(n) 为 n 的最大素因子。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69 · https://www.erdosproblems.com/383"
+        },
+        "dependencies": "冻结文件只导入 Mathlib，并定义无自由参数的 wishpool_target_prop。源文本使用自然数、素性、整除、有序区间、有限积和集合无限性。固定 Formal Conjectures 声明和其最大素因子定义提供交叉对照。",
+        "domains": "外层参数 k、起始素数 p、偏移 i 和比较用的素数 q 均取自然数。其中 i 位于包含端点的索引区间，p 和 q 受各自的素性约束。Set.Infinite 等价于相应的自然数集合无界。",
+        "evidence": {
+          "audit_sha256": "766a9ed099af6c6e7c4ed8261b4e7499e6814fecdc2154e8e3faac6302db6eb0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3323a0e9d821db6ebb25ad2c64b3caad4b3526f97de3326076466cd0ca42036c"
+        },
+        "nonvacuity": "k 为零时每个素数都合格。k 为一时，p 为 7 给出两项 49 与 50 并合格，p 为 2 给出两项 4 与 5 并失效。每个候选的乘积含所声称的素因子，最大性断言具有实际比较对象。",
+        "preparer": "site-publication-a7a75cfb9f1c2d6768c8fee52db60671aedd4926",
+        "reviewer": "site-review-4jjygZnI-vvg_tvb7bsWHMDCANMEzWMkHdFSsTTvrqM",
+        "source_sha256": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267",
+        "target_digest": "c3b6967334ab7e3022fd70c52ab117f43dfe03b17d0646d8e68b64187aa1ae70"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, Diophantine Problems, printed page 73, the question and displayed equation at the end of the paragraph beginning “If” on the length of intervals whose greatest prime factor occurs with exponent at least two. PDF page 69.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. The Formal Conjectures authors supplied a Lean statement. Rafik Zeraoulia gave a weaker bound for a positive proportion of primes by applying work of Cécile Dartyge, Greg Martin, and Gérald Tenenbaum, and reported finite computational evidence.",
+        "revision": "a7a75cfb9f1c2d6768c8fee52db60671aedd4926",
+        "sha256": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267"
+      },
+      "state": "ready",
+      "target_digest": "c3b6967334ab7e3022fd70c52ab117f43dfe03b17d0646d8e68b64187aa1ae70"
     }
   }
 }
