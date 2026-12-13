@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k 为零时只乘首项。该长度下所有素数均合格。即使将原书的 k 理解为正数，补入这一已成立的边界不改变全称命题。",
+      "clause": "fixed-index",
+      "conclusion": "目标涵盖每个固定长度的连续块。经典否定只需要存在一个长度，证明该长度下合格素数有限。",
+      "definitions": "k 是从零起算的最大偏移，乘积长度为 k 加一。Finset.Icc 的下端点是零，上端点是 k。",
+      "dependencies": "Nat 与 Finset.Icc 给出确切索引域。由素数无穷性可直接验证补入的零边界。",
+      "hypotheses": "Lean 的自然数类型落实冻结稿的非负整数条件。原书把 k 作为从零起的连乘上限，邻文用端点差表示跨度。",
+      "nonvacuity": "自然数域含零及每个正整数。边界成立并未消除 k 为一时须在无穷多个素数处验证的条件。",
+      "quantifiers": "对每个自然数 k 独立断言合格素数集合无限。全称量词在 Set.Infinite 外，保留原句的量词次序。",
+      "scope_and_credit": "全称范围出自 Erdős 和 Graham 第 73 页的独立问句。Zeraoulia 的有限搜索只提供若干长度下的有限样本。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p 为零或一时素性失败。p 为二时在 k 为零的集合内，而 k 至少为一时，第二项的素因子五大于二，使该候选失效。",
+      "clause": "infinite-primes",
+      "conclusion": "每个固定 k 都必须有无穷多个不同的合格素数。对其否定，须为某个固定 k 证明合格素数集合有限。",
+      "definitions": "集合元素是起点平方的底数 p。集合筛选同时要求 Nat.Prime p、整除性和对所有素因子的大小限制。",
+      "dependencies": "Mathlib 的 Set.Infinite 和 Nat.Prime 直接表达无限性和素性。自然数有限子集有界，反向也成立。",
+      "hypotheses": "Nat.Prime p 对每个候选生效，起点因而至少为四。原书右端等于某个最大素因子已经隐含 p 为素数。",
+      "nonvacuity": "长度参数为一时 p 为七是合格见证。要从一个见证达到原要求，还需在任意给定上界之上找到见证。",
+      "quantifiers": "对各固定 k，Set.Infinite 量化整个满足条件的自然数集合。等价地，每个给定上界之上都须有合格素数。",
+      "scope_and_credit": "Bloom 的 E383 网页明确写 infinitely many primes。Zeraoulia 的正比例结论只有在较宽阈值下保证无限性。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 为零时由首项单独组成，索引零始终被纳入。k 为一给出平方和平方加一两项，两个端点均计入。",
+      "clause": "inclusive-product",
+      "conclusion": "Lean 计算的有限积与原书独立公式相同。由于包含平方首项，素数 p 总整除该乘积。",
+      "definitions": "每一项先对 p 平方，再加索引 i。相邻两项相差一，首项为 p²，末项为 p²+k。",
+      "dependencies": "Finset.Icc 和 Finset.prod 直接提供含端点的有限乘积，Nat 的幂与加法给出每项的公式。",
+      "hypotheses": "索引为自然数且 k 非负，因此零总在区间。p 为素数保证每个乘数正且首项至少为四。",
+      "nonvacuity": "平方首项使乘积大于一并提供至少一个素因子，后续的最大素因子比较因此具有定义。",
+      "quantifiers": "Finset.prod 对满足零至 k 含端点条件的每个 i 取积。这个索引区间针对每个给定的 k 和 p 使用。",
+      "scope_and_credit": "下标和平方取自原书第 73 页的公式。冻结和管理端双语 KaTeX 均显示从零到 k 的相同乘积。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 为零的集合包含所有素数。即使有限搜索对较长块没有命中，也仍须处理超出搜索上界的素数。",
+      "clause": "length-and-dependence",
+      "conclusion": "每个长度上的合格集合都要无限。对固定 p，较长块若合格，其每个较短前缀也合格。",
+      "definitions": "从 p² 起有 k 加一项。若增大 k，新乘积保留原连续块为前缀，增加的限制来自新乘数的素因子。",
+      "dependencies": "初始区间的包含和有限乘积的整除关系说明前缀单调性，外层全称与集合无限性共同决定量词次序。",
+      "hypotheses": "固定的只有 k 和单个候选的 p。原题未对不同长度指定同一批素数，也未把一般区间中的端点当成自由参数。",
+      "nonvacuity": "不同长度可改变同一素数是否合格。起始素数二在单项块合格，加入第二项五后失效。",
+      "quantifiers": "先固定 k，再考察 p 的集合。对每个 k 得到各自的集合，因而允许合格素数随长度改变。",
+      "scope_and_credit": "依赖次序与原书的 for every k 和冻结稿的说明一致。指定素数上界内的计算证据归于 Zeraoulia 的部分成果。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许 q 等于 p，从而正确接纳平方首项提供的素因子。p 为二而 k 至少为一时，q 为五使上界断言失败。",
+      "clause": "largest-prime-factor",
+      "conclusion": "最大值等于 p 当且仅当该合取成立。对固定 p，等价地每个正偏移项的全部素因子均至多为 p，因为素数整除有限乘积必整除其中一项。",
+      "definitions": "最大者须属于素因子集合并支配该集合。Lean 以 Nat.Prime p 和 p 整除乘积表达成员条件，以非严格不等式表达最大性。",
+      "dependencies": "用自然数的全序、素数对有限乘积的整除性质和 p 整除 p² 即可证明双向等价。固定 Formal Conjectures 的 Nat.maxPrimeFac 对大于一的自然数使用同一最大素因子定义。",
+      "hypotheses": "由于 p 为素数且零偏移项是 p²，p 的整除性自动成立。素因子集合非空且有限，因此最大值存在。",
+      "nonvacuity": "全称条件至少要在 q 等于 p 时成立。若还有 q 大于 p，该候选就失败。由此也得到固定长度下最终总出现较大素因子的否证条件。",
+      "quantifiers": "对每个自然数 q，仅当 q 是素数且整除对应乘积时才要求 q 不大于 p。此全称在对候选 p 的筛选内部。",
+      "scope_and_credit": "精确阈值来自 Erdős 和 Graham 的等式。Dartyge、Martin、Tenenbaum 与 Zeraoulia 的上界允许超出 p 的素因子，有限计算亦无法给出或否定所需的无限性。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3323a0e9d821db6ebb25ad2c64b3caad4b3526f97de3326076466cd0ca42036c",
+  "repository": "lean4human/L4H-20261213-195254-AAB8-PrimeSquareConsecutiveProductLargestPrimeFactor",
+  "reviewer_operation": "site-review-4jjygZnI-vvg_tvb7bsWHMDCANMEzWMkHdFSsTTvrqM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "逐字核对原书印刷页 73 的提问与独立等式、固定 E383 网页的全称提问、双语冻结稿和固定 Lean 声明。原书的等式蕴含 p 的素性。自然数化明确 k 的域，k 为零的个案由素数无穷性成立，即使按正 k 阅读，加入零也保持全句等价。原书中 Ramachandra 的相邻长度上界属于一般区间。Zeraoulia 定理 2.1 的指数为 2−1/(2k)+ε，对任意固定 k≥1 和 ε>0 始终大于 1。命题 3.1 搜索不超过一亿的素数，得到 k=12 时唯一一个合格素数、k=13 时零个。表 2 给出该唯一见证的因式分解证书。这些引文的现有角色恰当地分别记录开放时点和部分成果。Zenodo 的书目题名来自 2026 年 7 月 25 日发布的 v1 登记，链接所指 PDF 用另一题名，首页日期为 2026 年 7 月 24 日，并明确称原问开放。原书的作者、1980 年、丛书第 28 号和日内瓦出版项与书目吻合。Bloom 网页为题库索引，原问归功于 Erdős 和 Graham。Formal Conjectures 固定声明提供形式化陈述。Dartyge、Martin 和 Tenenbaum 提供所用筛法，Zeraoulia 完成专门化和有限搜索。管理端数论、开放问题、Erdős 问题标签分别对应数学主题、问题形式和所属题集。KaTeX 0.19.1 已实际渲染冻结稿与管理端的中英文题面和假设，共 28 处公式，核对了乘积的上下限、平方和加号。https://mathweb.ucsd.edu/~ronspubs/80_11_number_theory.pdf#page=69 · https://www.erdosproblems.com/383 · https://github.com/google-deepmind/formal-conjectures/blob/9bc65daced6ad17f08f3fada894af359ce75c38b/FormalConjectures/ErdosProblems/383.lean · https://doi.org/10.1023/A:1015237700066 · https://zenodo.org/records/21544693",
+  "source_digest": "d93d464080deefea4c547bc62625a138829878a9e62cf5161a03927b48b6b267",
+  "target_id": "proposition"
+}
