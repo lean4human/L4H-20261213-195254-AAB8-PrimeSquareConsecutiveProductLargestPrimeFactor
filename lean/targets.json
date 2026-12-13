@@ -9,5 +9,34 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-195254-AAB8-PrimeSquareConsecutiveProductLargestPrimeFactor",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "c3b6967334ab7e3022fd70c52ab117f43dfe03b17d0646d8e68b64187aa1ae70",
+      "source": {
+        "revision": "efaaf20605764a1a2e175d1e9431251fec3a113b",
+        "path": "README.md",
+        "sha256": "fa86391630fc42915d1b606f60a9320dd6c65e3e5c897a54a55020dd7e9e9f44",
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 8, Diophantine Problems, printed page 73, the question and displayed equation at the end of the paragraph beginning “If” on the length of intervals whose greatest prime factor occurs with exponent at least two. PDF page 69.",
+        "prior_credit": "Paul Erdős and Ronald L. Graham posed the question. The Formal Conjectures authors supplied a Lean statement. Rafik Zeraoulia gave a weaker bound for a positive proportion of primes by applying work of Cécile Dartyge, Greg Martin, and Gérald Tenenbaum, and reported finite computational evidence."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $k$, are there infinitely many primes $p$ such that the largest prime factor of\n$$\n\\prod_{i=0}^{k}(p^2+i)\n$$\nis $p$?",
+          "title": "Can every fixed-length product starting at a prime square have that prime as its largest prime factor infinitely often?",
+          "value": "A proof or disproof would decide whether arbitrarily long fixed blocks starting at prime squares can have all prime factors bounded by the base prime for infinitely many choices of that prime."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $k$，是否存在无穷多个素数 $p$，使得\n$$\n\\prod_{i=0}^{k}(p^2+i)\n$$\n的最大素因子恰好为 $p$？",
+          "title": "从素数平方起的任意固定长度连乘积，能否无穷多次以该素数为最大素因子？",
+          "value": "形式化验证可判定每个固定长度下，是否有无穷多个素数，使从其平方开始的连续整数块中的所有素因子都不超过该素数。"
+        }
+      }
+    }
+  }
 }
